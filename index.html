@@ -49,22 +49,21 @@
 <div id="lightbox"><img alt=""></div>
 
 <script>
-// Paste each Credly URL between the quotes. Cards without a URL show no link.
 const creds = {
   sales: [
-    { title: "GitHub Sales Motions", date: "2026-11-11", img: "img/sales-1.png", credly: "" },
-    { title: "GitHub Platform", date: "2026-11-12", img: "img/sales-2.png", credly: "" },
-    { title: "GitHub Copilot", date: "2026-11-12", img: "img/sales-3.png", credly: "" },
-    { title: "GitHub Advanced Security", date: "2026-11-11", img: "img/sales-4.png", credly: "" },
-    { title: "GitHub Actions", date: "2026-11-12", img: "img/sales-5.png", credly: "" }
+    { title: "GitHub Sales Motions", date: "2026-11-11", img: "img/sales-1.png" },
+    { title: "GitHub Platform", date: "2026-11-12", img: "img/sales-2.png" },
+    { title: "GitHub Copilot", date: "2026-11-12", img: "img/sales-3.png" },
+    { title: "GitHub Advanced Security", date: "2026-11-11", img: "img/sales-4.png" },
+    { title: "GitHub Actions", date: "2026-11-12", img: "img/sales-5.png" }
   ],
   delivery: [
-    { title: "GitHub Migrations", date: "2026-10-07", img: "img/delivery-1.png", credly: "" },
-    { title: "Azure DevOps to GitHub Enterprise Migrations", date: "2026-11-13", img: "img/delivery-2.png", credly: "" },
-    { title: "GitHub Advanced Security", date: "2026-10-24", img: "img/delivery-3.png", credly: "" },
-    { title: "GitHub Copilot: Core Skills & Application Delivery", date: "2026-11-13", img: "img/delivery-4.png", credly: "" },
-    { title: "GitHub Copilot: Deploying & Scaling AI Across the Enterprise", date: "2026-11-13", img: "img/delivery-5.png", credly: "" },
-    { title: "Modernizing Enterprise CI/CD with GitHub Actions", date: "2026-11-13", img: "img/delivery-6.png", credly: "" }
+    { title: "GitHub Migrations", date: "2026-10-07", img: "img/delivery-1.png" },
+    { title: "Azure DevOps to GitHub Enterprise Migrations", date: "2026-11-13", img: "img/delivery-2.png" },
+    { title: "GitHub Advanced Security", date: "2026-10-24", img: "img/delivery-3.png" },
+    { title: "GitHub Copilot: Core Skills & Application Delivery", date: "2026-11-13", img: "img/delivery-4.png" },
+    { title: "GitHub Copilot: Deploying & Scaling AI Across the Enterprise", date: "2026-11-13", img: "img/delivery-5.png" },
+    { title: "Modernizing Enterprise CI/CD with GitHub Actions", date: "2026-11-13", img: "img/delivery-6.png" }
   ]
 };
 
@@ -95,15 +94,6 @@ for (const [group, items] of Object.entries(creds)) {
     d.textContent = "Completed " + c.date;
     left.append(t, d);
     meta.append(left);
-
-    if (c.credly) {
-      const a = document.createElement("a");
-      a.href = c.credly;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = "Verify on Credly ↗";
-      meta.append(a);
-    }
     card.append(img, meta);
     grid.append(card);
   }
