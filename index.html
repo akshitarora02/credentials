@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshit Arora – GitHub Partner Credentials</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --green:#3fb950; --blue:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1100px; margin:0 auto; padding:48px 20px 64px; }
+  header { text-align:center; margin-bottom:40px; }
+  h1 { font-size:2rem; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .badge { display:inline-block; padding:6px 16px; border:1px solid var(--green); color:var(--green); border-radius:999px; font-weight:600; }
+  h2 { font-size:1.3rem; margin:44px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  h2 span { color:var(--muted); font-weight:400; font-size:1rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img { width:100%; display:block; cursor:zoom-in; transition:opacity .15s; }
+  .card img:hover { opacity:.88; }
+  .meta { padding:10px 14px 14px; font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; gap:10px; }
+  .meta a { color:var(--blue); text-decoration:none; white-space:nowrap; }
+  .meta a:hover { text-decoration:underline; }
+  .title { color:var(--text); font-weight:600; }
+  #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; z-index:10; }
+  #lightbox.open { display:flex; }
+  #lightbox img { max-width:100%; max-height:100%; border-radius:8px; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:48px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Akshit Arora</h1>
+    <p class="sub">GitHub Partner Portal Credentials</p>
+    <span class="badge">11 / 11 completed</span>
+  </header>
+
+  <h2>Sales <span>5 credentials</span></h2>
+  <div class="grid" id="sales"></div>
+
+  <h2>Delivery <span>6 credentials</span></h2>
+  <div class="grid" id="delivery"></div>
+
+  <footer>Click any certificate to enlarge.</footer>
+</main>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+// Paste each Credly URL between the quotes. Cards without a URL show no link.
+const creds = {
+  sales: [
+    { title: "GitHub Sales Motions", date: "2026-11-11", img: "img/sales-1.png", credly: "" },
+    { title: "GitHub Platform", date: "2026-11-12", img: "img/sales-2.png", credly: "" },
+    { title: "GitHub Copilot", date: "2026-11-12", img: "img/sales-3.png", credly: "" },
+    { title: "GitHub Advanced Security", date: "2026-11-11", img: "img/sales-4.png", credly: "" },
+    { title: "GitHub Actions", date: "2026-11-12", img: "img/sales-5.png", credly: "" }
+  ],
+  delivery: [
+    { title: "GitHub Migrations", date: "2026-10-07", img: "img/delivery-1.png", credly: "" },
+    { title: "Azure DevOps to GitHub Enterprise Migrations", date: "2026-11-13", img: "img/delivery-2.png", credly: "" },
+    { title: "GitHub Advanced Security", date: "2026-10-24", img: "img/delivery-3.png", credly: "" },
+    { title: "GitHub Copilot: Core Skills & Application Delivery", date: "2026-11-13", img: "img/delivery-4.png", credly: "" },
+    { title: "GitHub Copilot: Deploying & Scaling AI Across the Enterprise", date: "2026-11-13", img: "img/delivery-5.png", credly: "" },
+    { title: "Modernizing Enterprise CI/CD with GitHub Actions", date: "2026-11-13", img: "img/delivery-6.png", credly: "" }
+  ]
+};
+
+const box = document.getElementById("lightbox");
+const boxImg = box.querySelector("img");
+box.onclick = () => box.classList.remove("open");
+document.onkeydown = e => { if (e.key === "Escape") box.classList.remove("open"); };
+
+for (const [group, items] of Object.entries(creds)) {
+  const grid = document.getElementById(group);
+  for (const c of items) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = c.img;
+    img.alt = c.title + " credential";
+    img.loading = "lazy";
+    img.onclick = () => { boxImg.src = c.img; box.classList.add("open"); };
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const left = document.createElement("div");
+    const t = document.createElement("div");
+    t.className = "title";
+    t.textContent = c.title;
+    const d = document.createElement("div");
+    d.textContent = "Completed " + c.date;
+    left.append(t, d);
+    meta.append(left);
+
+    if (c.credly) {
+      const a = document.createElement("a");
+      a.href = c.credly;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Verify on Credly ↗";
+      meta.append(a);
+    }
+    card.append(img, meta);
+    grid.append(card);
+  }
+}
+</script>
+</body>
+</html>
